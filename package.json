@@ -1,0 +1,28 @@
+{
+  "name": "idroid-music-player",
+  "version": "1.0.0",
+  "description": "A desktop music player with analog buttons - TypeScript & Electron",
+  "main": "dist/main.js",
+  "homepage": "./",
+  "author": "alfonsoponcho1208-prog",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && electron .",
+    "build": "vite build && tsc src/main.ts --outDir dist --module commonjs --target es2020",
+    "start": "electron dist/main.js",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "concurrently": "^8.2.2",
+    "electron": "^27.0.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.7",
+    "wait-on": "^7.0.1"
+  },
+  "dependencies": {
+    "audio-context": "^1.0.0"
+  }
+}
